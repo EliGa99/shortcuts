@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern OS Shortcut Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        kbd {
+            background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+            border: 1px solid #d1d5db;
+            border-bottom: 3px solid #9ca3af;
+            border-radius: 6px;
+            color: #1f2937;
+            display: inline-block;
+            font-size: 0.75em;
+            font-weight: 700;
+            padding: 3px 7px;
+            margin: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            text-transform: uppercase;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .os-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .os-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-4px);
+        }
+
+        .os-active {
+            background: #2563eb !important;
+            color: white !important;
+            border-color: #1e40af !important;
+        }
+
+        .os-active span {
+            color: white !important;
+        }
+
+        .animate-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <div class="max-w-6xl mx-auto px-6 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">
+                DIe Wichtigsten Shortcuts
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Wähle ein System aus, um die vollständige Liste der wichtigsten Kurzbefehle anzuzeigen.
+            </p>
+        </header>
+
+        <!-- OS Selection (Ohne Icons) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12" id="os-selector">
+            <div onclick="selectOS('windows')" id="btn-windows" class="os-card glass py-6 rounded-2xl border border-gray-200 flex flex-col items-center justify-center">
+                <span class="font-bold text-xl text-gray-800">Windows</span>
+            </div>
+
+            <div onclick="selectOS('macos')" id="btn-macos" class="os-card glass py-6 rounded-2xl border border-gray-200 flex flex-col items-center justify-center">
+                <span class="font-bold text-xl text-gray-800">macOS</span>
+            </div>
+
+            <div onclick="selectOS('linux')" id="btn-linux" class="os-card glass py-6 rounded-2xl border border-gray-200 flex flex-col items-center justify-center">
+                <span class="font-bold text-xl text-gray-800">Linux</span>
+            </div>
+
+            <div onclick="selectOS('pios')" id="btn-pios" class="os-card glass py-6 rounded-2xl border border-gray-200 flex flex-col items-center justify-center">
+                <span class="font-bold text-xl text-gray-800">Pi OS</span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-area" class="hidden">
+            <div class="flex items-center mb-8">
+                <h2 id="display-title" class="text-2xl font-bold text-gray-900"></h2>
+                <div class="h-0.5 flex-grow ml-6 bg-gray-300 rounded-full opacity-30"></div>
+            </div>
+            
+            <div id="shortcut-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 animate-in">
+                <!-- Dynamisch generiert -->
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="placeholder" class="glass p-16 rounded-3xl text-center border-2 border-dashed border-gray-300">
+            <p class="text-xl text-gray-400 font-medium italic">Bitte wähle ein Betriebssystem aus, um die Shortcuts zu laden.</p>
+        </div>
+    </div>
+
+    <script>
+        const shortcutData = {
+            windows: {
+                name: "Windows (10/11)",
+                shortcuts: [
+                    { cat: "System", act: "Task-Manager", keys: ["Strg", "Umschalt", "Esc"] },
+                    { cat: "System", act: "Bildschirm sperren", keys: ["Win", "L"] },
+                    { cat: "System", act: "Suche", keys: ["Win", "S"] },
+                    { cat: "System", act: "Ausführen Dialog", keys: ["Win", "R"] },
+                    { cat: "System", act: "Info-Center", keys: ["Win", "A"] },
+                    { cat: "System", act: "Einstellungen", keys: ["Win", "I"] },
+                    { cat: "Fenster", act: "Desktop anzeigen", keys: ["Win", "D"] },
+                    { cat: "Fenster", act: "Zwischen Apps wechseln", keys: ["Alt", "Tab"] },
+                    { cat: "Fenster", act: "Fenster schließen", keys: ["Alt", "F4"] },
+                    { cat: "Fenster", act: "Fenster links andocken", keys: ["Win", "←"] },
+                    { cat: "Fenster", act: "Fenster rechts andocken", keys: ["Win", "→"] },
+                    { cat: "Fenster", act: "Datei-Explorer", keys: ["Win", "E"] },
+                    { cat: "Dateien", act: "Kopieren", keys: ["Strg", "C"] },
+                    { cat: "Dateien", act: "Einfügen", keys: ["Strg", "V"] },
+                    { cat: "Dateien", act: "Ausschneiden", keys: ["Strg", "X"] },
+                    { cat: "Dateien", act: "Rückgängig", keys: ["Strg", "Z"] },
+                    { cat: "Erweitert", act: "Zwischenablage-Verlauf", keys: ["Win", "V"] },
+                    { cat: "Erweitert", act: "Screenshot-Tool", keys: ["Win", "Umschalt", "S"] },
+                    { cat: "Erweitert", act: "Emoji-Panel", keys: ["Win", "."] },
+                    { cat: "Erweitert", act: "Projektionsmenü", keys: ["Win", "P"] }
+                ]
+            },
+            macos: {
+                name: "macOS (Apple)",
+                shortcuts: [
+                    { cat: "System", act: "Spotlight Suche", keys: ["Cmd", "Leertaste"] },
+                    { cat: "System", act: "App beenden", keys: ["Cmd", "Q"] },
+                    { cat: "System", act: "Sofort beenden", keys: ["Cmd", "Opt", "Esc"] },
+                    { cat: "System", act: "Sperren", keys: ["Cmd", "Ctrl", "Q"] },
+                    { cat: "System", act: "Einstellungen", keys: ["Cmd", ","] },
+                    { cat: "Finder", act: "Neuer Ordner", keys: ["Cmd", "Umschalt", "N"] },
+                    { cat: "Finder", act: "Vorschau (Quick Look)", keys: ["Leertaste"] },
+                    { cat: "Finder", act: "In Papierkorb", keys: ["Cmd", "Backspace"] },
+                    { cat: "Finder", act: "Info anzeigen", keys: ["Cmd", "I"] },
+                    { cat: "Fenster", act: "Zwischen Apps wechseln", keys: ["Cmd", "Tab"] },
+                    { cat: "Fenster", act: "Fenster schließen", keys: ["Cmd", "W"] },
+                    { cat: "Fenster", act: "Mission Control", keys: ["Ctrl", "↑"] },
+                    { cat: "Text", act: "Kopieren", keys: ["Cmd", "C"] },
+                    { cat: "Text", act: "Einfügen", keys: ["Cmd", "V"] },
+                    { cat: "Text", act: "Rückgängig", keys: ["Cmd", "Z"] },
+                    { cat: "Erweitert", act: "Screenshot Bereich", keys: ["Cmd", "Umschalt", "4"] },
+                    { cat: "Erweitert", act: "Screenshot Menü", keys: ["Cmd", "Umschalt", "5"] },
+                    { cat: "Erweitert", act: "Emoji & Symbole", keys: ["Cmd", "Ctrl", "Leertaste"] }
+                ]
+            },
+            linux: {
+                name: "Linux (General/GNOME)",
+                shortcuts: [
+                    { cat: "Terminal", act: "Terminal öffnen", keys: ["Strg", "Alt", "T"] },
+                    { cat: "Terminal", act: "Prozess abbrechen", keys: ["Strg", "C"] },
+                    { cat: "Terminal", act: "Kopieren im Terminal", keys: ["Strg", "Umschalt", "C"] },
+                    { cat: "Terminal", act: "Einfügen im Terminal", keys: ["Strg", "Umschalt", "V"] },
+                    { cat: "System", act: "Suche / Aktivitäten", keys: ["Super"] },
+                    { cat: "System", act: "Bildschirm sperren", keys: ["Super", "L"] },
+                    { cat: "System", act: "Abmelden", keys: ["Strg", "Alt", "Entf"] },
+                    { cat: "System", act: "Befehl ausführen", keys: ["Alt", "F2"] },
+                    { cat: "Fenster", act: "Fenster schließen", keys: ["Alt", "F4"] },
+                    { cat: "Fenster", act: "Fenster maximieren", keys: ["Super", "↑"] },
+                    { cat: "Fenster", act: "Workspace wechseln", keys: ["Strg", "Alt", "Pfeiltasten"] },
+                    { cat: "Fenster", act: "Geteilter Bildschirm", keys: ["Super", "← / →"] },
+                    { cat: "Erweitert", act: "Screenshot (Ganz)", keys: ["Druck"] },
+                    { cat: "Erweitert", act: "Screenshot (Bereich)", keys: ["Umschalt", "Druck"] },
+                    { cat: "Dateien", act: "Datei löschen", keys: ["Entf"] },
+                    { cat: "Dateien", act: "Dauerhaft löschen", keys: ["Umschalt", "Entf"] }
+                ]
+            },
+            pios: {
+                name: "Raspberry Pi OS",
+                shortcuts: [
+                    { cat: "System", act: "Startmenü öffnen", keys: ["Super"] },
+                    { cat: "System", act: "Terminal", keys: ["Strg", "Alt", "T"] },
+                    { cat: "System", act: "Dateimanager", keys: ["Super", "E"] },
+                    { cat: "System", act: "Run Dialog", keys: ["Alt", "F2"] },
+                    { cat: "Fenster", act: "Fenster schließen", keys: ["Alt", "F4"] },
+                    { cat: "Fenster", act: "Minimieren", keys: ["Alt", "F9"] },
+                    { cat: "Fenster", act: "Vollbildmodus", keys: ["Alt", "F11"] },
+                    { cat: "Fenster", act: "Fenstermenü", keys: ["Alt", "Leertaste"] },
+                    { cat: "Workspaces", act: "Zwischen Desktops wechseln", keys: ["Strg", "Alt", "← / →"] },
+                    { cat: "Erweitert", act: "Screenshot", keys: ["PrtSc"] },
+                    { cat: "Erweitert", act: "Fenster-Screenshot", keys: ["Alt", "PrtSc"] },
+                    { cat: "Konsole", act: "TTY Konsole wechseln", keys: ["Strg", "Alt", "F1 - F6"] },
+                    { cat: "Terminal", act: "System-Update", keys: ["sudo apt update"] },
+                    { cat: "Terminal", act: "Neustart", keys: ["sudo reboot"] }
+                ]
+            }
+        };
+
+        function selectOS(osKey) {
+            const data = shortcutData[osKey];
+            const contentArea = document.getElementById('content-area');
+            const placeholder = document.getElementById('placeholder');
+            const list = document.getElementById('shortcut-list');
+            const title = document.getElementById('display-title');
+
+            // Animation Reset
+            list.classList.remove('animate-in');
+            void list.offsetWidth; 
+            list.classList.add('animate-in');
+
+            // UI Wechsel
+            contentArea.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            title.innerText = data.name;
+
+            // Buttons Highlight
+            document.querySelectorAll('.os-card').forEach(card => card.classList.remove('os-active'));
+            document.getElementById(`btn-${osKey}`).classList.add('os-active');
+
+            // Liste generieren
+            list.innerHTML = '';
+            data.shortcuts.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "glass p-4 rounded-xl border border-white/50 flex flex-col justify-between hover:border-blue-400 transition-colors";
+                
+                const kbdHtml = item.keys.map(key => `<kbd>${key}</kbd>`).join('<span class="text-xs text-gray-400 mx-0.5">+</span>');
+                
+                div.innerHTML = `
+                    <div class="mb-3">
+                        <span class="text-[9px] font-extrabold uppercase tracking-widest text-blue-600 bg-blue-50 px-2 py-0.5 rounded">${item.cat}</span>
+                        <h3 class="text-gray-800 font-bold text-sm mt-1.5">${item.act}</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center">
+                        ${kbdHtml}
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
